@@ -1,3 +1,4 @@
+import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, useForm, router } from '@inertiajs/react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { route } from 'ziggy-js';
@@ -6,6 +7,7 @@ interface User {
     id: number;
     username: string;
     nickname: string;
+    is_active: boolean;
 }
 
 type SortKey = 'id' | 'username' | 'nickname';
@@ -67,105 +69,108 @@ export default function Welcome({ users }: { users: User[] }) {
 
     return (
         <>
-            <Head title="Welcome" />
-            <div className="flex flex-col">
-                <table className="mx-auto mt-20 w-1/2 table-auto border-collapse">
-                    <thead>
-                        <tr>
-                            <th className="border-none"></th>
-                            <th
-                                onClick={() => handleSort('id')}
-                                className="cursor-pointer border border-slate-300 p-2 select-none"
-                            >
-                                ID{getSortIndicator('id')}
-                            </th>
-                            <th
-                                onClick={() => handleSort('username')}
-                                className="cursor-pointer border border-slate-300 p-2 select-none"
-                            >
-                                Username{getSortIndicator('username')}
-                            </th>
-                            <th
-                                onClick={() => handleSort('nickname')}
-                                className="cursor-pointer border border-slate-300 p-2 select-none"
-                            >
-                                Name{getSortIndicator('nickname')}
-                            </th>
-                            {/* <th onClick={() => handleSort('size')} className="cursor-pointer select-none border border-slate-300 p-2">
-                                Size{getSortIndicator('size')}
-                            </th> */}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {sortedUsers.map((user) => (
-                            <tr key={user.id}>
-                                <td className="flex h-28 flex-row-reverse border-none">
-                                    <button
-                                        type="button"
-                                        className="my-10 mr-4 cursor-pointer rounded-md bg-red-500 px-5 py-1"
-                                        onClick={() => remove(user.id)}
-                                    >
-                                        -
-                                    </button>
-                                </td>
-                                <td className="border border-slate-300 text-center">
-                                    {user.id}
-                                </td>
-                                <td className="border border-slate-300 text-center">
-                                    {user.username}
-                                </td>
-                                <td className="border border-slate-300 text-center">
-                                    {user.nickname}
-                                </td>
-                                {/* <td className="border border-slate-300 text-center">{game.password}</td> */}
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+            <GuestLayout>
 
-                <form onSubmit={submit}>
-                    <div className="mx-auto mt-32 ml-100 flex w-full flex-row gap-10">
-                        <div className="flex flex-col gap-5">
-                            <input
-                                type="text"
-                                id="username"
-                                className="rounded-sm bg-white text-black"
-                                placeholder="Username"
-                                onInput={(e) =>
-                                    setData('username', e.currentTarget.value)
-                                }
-                                required
-                            />
-                            <input
-                                type="text"
-                                id="nickname"
-                                className="rounded-sm bg-white text-black"
-                                placeholder="Nickname"
-                                onInput={(e) =>
-                                    setData('nickname', e.currentTarget.value)
-                                }
-                                required
-                            />
-                            <input
-                                type="password"
-                                id="password"
-                                className="rounded-sm bg-white text-black"
-                                placeholder="Password"
-                                onInput={(e) =>
-                                    setData('password', e.currentTarget.value)
-                                }
-                                required
-                            />
+                <Head title="Welcome" />
+                <div className="flex flex-col">
+                    <table className="mx-auto mt-20 w-1/2 table-auto border-collapse">
+                        <thead>
+                            <tr>
+                                <th className="border-none"></th>
+                                <th
+                                    onClick={() => handleSort('id')}
+                                    className="cursor-pointer border border-slate-300 p-2 select-none"
+                                >
+                                    ID{getSortIndicator('id')}
+                                </th>
+                                <th
+                                    onClick={() => handleSort('username')}
+                                    className="cursor-pointer border border-slate-300 p-2 select-none"
+                                >
+                                    Username{getSortIndicator('username')}
+                                </th>
+                                <th
+                                    onClick={() => handleSort('nickname')}
+                                    className="cursor-pointer border border-slate-300 p-2 select-none"
+                                >
+                                    Name{getSortIndicator('nickname')}
+                                </th>
+                                {/* <th onClick={() => handleSort('size')} className="cursor-pointer select-none border border-slate-300 p-2">
+                                Size{getSortIndicator('size')}
+                                </th> */}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {sortedUsers.map((user) => (
+                                <tr key={user.id} className={user.is_active ? '' : 'bg-red-400'}>
+                                    <td className="flex h-28 flex-row-reverse border-none">
+                                        <button
+                                            type="button"
+                                            className="my-10 mr-4 cursor-pointer rounded-md bg-red-500 px-5 py-1"
+                                            onClick={() => remove(user.id)}
+                                        >
+                                            -
+                                        </button>
+                                    </td>
+                                    <td className="border border-slate-300 text-center">
+                                        {user.id}
+                                    </td>
+                                    <td className="border border-slate-300 text-center">
+                                        {user.username}
+                                    </td>
+                                    <td className="border border-slate-300 text-center">
+                                        {user.nickname}
+                                    </td>
+                                    {/* <td className="border border-slate-300 text-center">{game.password}</td> */}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+
+                    <form onSubmit={submit}>
+                        <div className="mx-auto mt-32 ml-100 flex w-full flex-row gap-10">
+                            <div className="flex flex-col gap-5">
+                                <input
+                                    type="text"
+                                    id="username"
+                                    className="rounded-sm bg-white text-black"
+                                    placeholder="Username"
+                                    onInput={(e) =>
+                                        setData('username', e.currentTarget.value)
+                                    }
+                                    required
+                                />
+                                <input
+                                    type="text"
+                                    id="nickname"
+                                    className="rounded-sm bg-white text-black"
+                                    placeholder="Nickname"
+                                    onInput={(e) =>
+                                        setData('nickname', e.currentTarget.value)
+                                    }
+                                    required
+                                />
+                                <input
+                                    type="password"
+                                    id="password"
+                                    className="rounded-sm bg-white text-black"
+                                    placeholder="Password"
+                                    onInput={(e) =>
+                                        setData('password', e.currentTarget.value)
+                                    }
+                                    required
+                                />
+                            </div>
+                            <button
+                                type="submit"
+                                className="my-10 cursor-pointer rounded-md bg-green-500 px-5 py-1"
+                            >
+                                {processing ? 'Saving' : '+'}
+                            </button>
                         </div>
-                        <button
-                            type="submit"
-                            className="my-10 cursor-pointer rounded-md bg-green-500 px-5 py-1"
-                        >
-                            {processing ? 'Saving' : '+'}
-                        </button>
-                    </div>
-                </form>
-            </div>
+                    </form>
+                </div>
+            </GuestLayout>
         </>
     );
 }
