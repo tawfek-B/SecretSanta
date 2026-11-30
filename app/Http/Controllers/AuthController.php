@@ -14,7 +14,8 @@ class AuthController extends Controller
             'username' => 'string',
             'password' => 'min:8'
         ]);
-        if (Auth::attempt($validated)) {
+        
+        if (Auth::attempt($validated + ['is_admin' => true])) {
             $request->session()->regenerate();
 
             return redirect()->intended('/');
