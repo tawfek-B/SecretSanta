@@ -162,6 +162,16 @@ class GameController extends Controller
             ];
         }, 3);
 
+        $messages = [
+            'Tawfek' => 'Best Case Scenario',
+            'Johnny' => 'Worst Case Scenario',
+            'Dany' => 'You got Dany, good luck!',
+        ];
+
+        $alreadySpunMessages = [
+            'Dany' => 'Uh Oh, you\'re stuck with Dany again!',
+        ];
+
         return response()->json([
             'message' => $result['already_spun']
                 ? 'You have already spun.'
@@ -169,11 +179,20 @@ class GameController extends Controller
 
             'already_spun' => $result['already_spun'],
 
+            'retry_button' => $result['spin']->recipient->nickname === 'Dany',
+
+            'button_text' => $result['spin']->recipient->nickname === 'Dany'
+                ? 'Try Again'
+                : null,
+
             'result' => [
                 'id' => $result['spin']->recipient->id,
                 'nickname' => $result['spin']->recipient->nickname,
                 'username' => $result['spin']->recipient->username,
                 'got_gift' => $result['spin']->recipient->got_gift,
+                'custom_message' => $result['already_spun']
+                    ? $alreadySpunMessages[$result['spin']->recipient->nickname] ?? 'You have already spun.'
+                    : $messages[$result['spin']->recipient->nickname] ?? 'Happy gifting!',
             ],
 
             'spun_at' => $result['spin']->spun_at,

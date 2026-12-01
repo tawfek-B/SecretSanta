@@ -56,7 +56,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
             ],
         ]);
     });
-
+    
     Route::get('/users', function() {
         return response()->json([
             'success' => true,
