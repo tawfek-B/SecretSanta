@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1');
 
-Route::get('/get-usernames', function() {
+Route::get('/get-usernames', function () {
     return response()->json([
         'success' => true,
         'usernames' => \App\Models\User::where('is_active', true)
@@ -44,7 +44,7 @@ Route::middleware(['auth:sanctum', 'active', 'kickout'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
-    Route::post('/send-essay', function() {
+    Route::post('/send-essay', function () {
         abort_unless(auth()->user()->nickname == 'Peter', 403, 'Unauthorized');
         abort_if(str_word_count(request('text')) < 250, 400, 'Text must be at least 250 words long.');
         App\Models\Essay::create([
@@ -57,6 +57,50 @@ Route::middleware(['auth:sanctum', 'active', 'kickout'])->group(function () {
         ]);
     });
 
+    Route::middleware('auth:sanctum')->group(function () {
+    
+        Route::get('/unreviewed-users', function () {
+            $reviewedUserIds = \App\Models\Opinion::where('user_id', auth()->user()->id)
+                ->pluck('reviewed_user_id')
+                ->toArray();
+
+            $unreviewedUsers = User::where('is_active', true)
+                ->where('id', '!=', auth()->user()->id)
+                ->whereNotIn('id', $reviewedUserIds)
+                ->get(['id', 'nickname', 'username']);
+
+            return response()->json([
+                'success' => true,
+                'unreviewed_users' => $unreviewedUsers,
+            ]);
+        });
+
+        Route::post('/send-opinions', function (Request $request) {
+
+            abort_unless(auth()->user()->nickname == 'Taim', 403, 'Unauthorized');
+
+            $validated = $request->validate([
+                'opinions' => ['required', 'array', 'min:1'],
+                'opinions.*.user_id' => ['required', 'integer', 'exists:users,id'],
+                'opinions.*.review' => ['required', 'string', 'max:2000'],
+                'opinions.*.rating' => ['required', 'integer', 'min:1', 'max:5'],
+            ]);
+
+            foreach ($validated['opinions'] as $opinion) {
+                App\Models\Opinion::create([
+                    'user_id' => $request->user()->id,
+                    'reviewed_user_id' => $opinion['user_id'],
+                    'review' => $opinion['review'],
+                    'rating' => $opinion['rating'],
+                ]);
+            }
+
+            return response()->json([
+                'message' => 'Opinions submitted successfully.',
+            ], 201);
+        });
+    });
+
     // Regular user endpoints.
     Route::get('/app-state', [GameController::class, 'state']);
 
@@ -64,7 +108,7 @@ Route::middleware(['auth:sanctum', 'active', 'kickout'])->group(function () {
 
     Route::post('/spin', [GameController::class, 'spin']);
 
-    Route::put('/kick', function(Request $request) {
+    Route::put('/kick', function (Request $request) {
         $user = User::findOrFail($request->input('user_id'));
         $user->message = 'You have been kicked out by ' . auth()->user()->nickname . '.';
         $user->seen_message = false;
@@ -105,8 +149,8 @@ Route::middleware(['auth:sanctum', 'active', 'kickout'])->group(function () {
             ],
         ]);
     });
-    
-    Route::get('/users', function() {
+
+    Route::get('/users', function () {
         return response()->json([
             'success' => true,
             'users' => \App\Models\User::where('is_active', true)
@@ -123,7 +167,5 @@ Route::middleware(['auth:sanctum', 'active', 'kickout'])->group(function () {
         Route::get('/spins', [AdminController::class, 'spins']);
 
         Route::get('/users', [AdminController::class, 'users']);
-
     });
-
 });

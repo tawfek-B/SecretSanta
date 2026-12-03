@@ -24,3 +24,9 @@ Route::get('/essay', function() {
         'essays' => \App\Models\Essay::all(),
     ]);
 })->middleware('auth')->name('essay.index');
+
+Route::get('/opinion', function() {
+    return Inertia::render('Opinion/Index', [
+        'opinions' => \App\Models\Opinion::all(),
+    ])->with('user');
+})->middleware('auth')->name('opinion.index');

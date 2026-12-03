@@ -9,6 +9,9 @@ function logout() {
 function essays() {
     router.get(route('essay.index'));
 }
+function opinions() {
+    router.get(route('opinion.index'));
+}
 
 export default function GuestLayout({ children }) {
     return (
@@ -21,7 +24,11 @@ export default function GuestLayout({ children }) {
                 }
                 {
                     usePage().props.auth.user &&
-                    <button type="submit" onClick={essays} className='w-24 m-8 border-black border rounded-md bg-gray-400 hover:bg-gray-800 transition 2s cursor-pointer'>Essays</button>
+                    <button type="submit" onClick={essays} className='w-24 m-8 border-black border rounded-md bg-gray-400 hover:bg-gray-800 transition 2s cursor-pointer'>Peter's Essays</button>
+                }
+                {
+                    usePage().props.auth.user &&
+                    <button type="submit" onClick={opinions} className='w-24 m-8 border-black border rounded-md bg-gray-400 hover:bg-gray-800 transition 2s cursor-pointer'>Taim's Opinions</button>
                 }
                 {children}
             </div>
