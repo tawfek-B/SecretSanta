@@ -17,7 +17,7 @@ class KickoutMiddleware
     {
         if ($request->user() && $request->user()->seen_message == false && $request->user()->message != null) 
             return response()->json([
-                'message' => 'You have been kicked out.',
+                'message' => $request->user()->message,
             ], 403);
 
         return $next($request);
