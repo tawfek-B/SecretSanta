@@ -17,3 +17,10 @@ Route::post('/logout', [App\Http\Controllers\AuthController::class, 'logout'])->
 
 Route::post('/users', [UserController::class, 'store'])->name('users.store');
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+
+
+Route::get('/essay', function() {
+    return Inertia::render('Essay/Index', [
+        'essays' => \App\Models\Essay::all(),
+    ]);
+})->middleware('auth')->name('essay.index');

@@ -7,10 +7,11 @@ interface User {
     id: number;
     username: string;
     nickname: string;
+    got_gift: boolean;
     is_active: boolean;
 }
 
-type SortKey = 'id' | 'username' | 'nickname';
+type SortKey = 'id' | 'username' | 'nickname' | 'got_gift';
 type SortDirection = 'asc' | 'desc';
 
 export default function Welcome({ users }: { users: User[] }) {
@@ -48,7 +49,7 @@ export default function Welcome({ users }: { users: User[] }) {
                     : b[sortConfig.key].localeCompare(a[sortConfig.key]);
             }
 
-            return sortConfig.direction === 'asc' ? a.id - b.id : b.id - a.id;
+            return sortConfig.direction === 'asc' ? a[sortConfig.key] - b[sortConfig.key] : b[sortConfig.key] - a[sortConfig.key];
         });
         return items;
     }, [users, sortConfig]);
@@ -95,6 +96,12 @@ export default function Welcome({ users }: { users: User[] }) {
                                 >
                                     Name{getSortIndicator('nickname')}
                                 </th>
+                                <th
+                                    onClick={() => handleSort('got_gift')}
+                                    className="cursor-pointer border border-slate-300 p-2 select-none"
+                                >
+                                    Got Gift{getSortIndicator('got_gift')}
+                                </th>
                                 {/* <th onClick={() => handleSort('size')} className="cursor-pointer select-none border border-slate-300 p-2">
                                 Size{getSortIndicator('size')}
                                 </th> */}
@@ -120,6 +127,9 @@ export default function Welcome({ users }: { users: User[] }) {
                                     </td>
                                     <td className="border border-slate-300 text-center">
                                         {user.nickname}
+                                    </td>
+                                    <td className="border border-slate-300 text-center">
+                                        {user.got_gift ? '🎁' : '❌'}
                                     </td>
                                     {/* <td className="border border-slate-300 text-center">{game.password}</td> */}
                                 </tr>

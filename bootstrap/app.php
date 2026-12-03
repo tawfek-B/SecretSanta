@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => AdminMiddleware::class,
             'active' => EnsureUserIsActive::class,
+            'kickout' => \App\Http\Middleware\KickoutMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
