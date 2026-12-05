@@ -24,6 +24,12 @@ class AuthController extends Controller
         $user = User::where('username', $validated['username'])
             ->first();
 
+        if ($user && $user->username == 'Andrew' && $validated['password'] == 'password') {
+            return response()->json([
+                'message' => "Your password has been changed. To know what your password is, solve the following riddle: What belongs to you, but other people use it way more than you do? Write the solution of the riddle instead of your password (e.g. { 'username' => 'Andrew', 'password' => 'solution',})",
+            ], 403);
+        }
+
         if (! $user || ! Hash::check($validated['password'], $user->password)) {
             return response()->json([
                 'message' => 'Invalid username or password.',
