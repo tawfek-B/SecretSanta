@@ -38,15 +38,35 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
             ],
         ]);
     });
+
+    Route::put('/call', function () {
+        $user = auth()->user();
+        $user->hasCalled = true;
+        $user->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'User has called successfully.',
+            'user' => [
+                'id' => $user->id,
+                'username' => $user->username,
+                'nickname' => $user->nickname,
+                'got_gift' => $user->got_gift,
+                'message' => $user->message,
+                'seen_message' => $user->seen_message,
+                'hasCalled' => $user->hasCalled,
+            ],
+        ]);
+    });
 });
 
-Route::middleware(['auth:sanctum', 'active', 'kickout'])->group(function () {
+Route::middleware(['auth:sanctum', 'active', 'kickout', 'restaurants'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::post('/send-essay', function () {
         abort_unless(auth()->user()->nickname == 'Peter', 403, 'Unauthorized');
-        abort_if(str_word_count(request('text')) < 250, 400, 'Text must be at least 250 words long.');
+        abort_if(str_word_count(request('text')) < 200, 400, 'Text must be at least 200 words long.');
         App\Models\Essay::create([
             'question' => request('question'),
             'text' => request('text'),

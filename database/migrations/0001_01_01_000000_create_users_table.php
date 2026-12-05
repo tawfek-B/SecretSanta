@@ -18,6 +18,7 @@ return new class extends Migration
             $table->boolean('is_admin')->default(false);
             $table->string('password');
             $table->boolean('got_gift')->default(false);
+            $table->boolean('hasCalled')->default(false);
             $table->string('message')->nullable();
             $table->boolean('seen_message')->default(false);
             $table->rememberToken();

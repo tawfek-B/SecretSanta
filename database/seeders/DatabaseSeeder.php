@@ -27,11 +27,60 @@ class DatabaseSeeder extends Seeder
             'username' => 'Johnny',
             'nickname' => 'Johnny',
             'password' => bcrypt('password'),
-            'is_admin' => true,
         ]);
         User::factory()->create([
+            'username' => 'Dany',
+            'nickname' => 'Dany',
             'password' => bcrypt('password'),
-            'is_admin' => false,
         ]);
+        User::factory()->create([
+            'username' => 'Minoss',
+            'nickname' => 'Minoss',
+            'password' => bcrypt('password'),
+        ]);
+        User::factory()->create([
+            'username' => 'Taim',
+            'nickname' => 'Taim',
+            'password' => bcrypt('password'),
+        ]);
+        User::factory()->create([
+            'username' => 'Antonious',
+            'nickname' => 'Antonious',
+            'password' => bcrypt('password'),
+        ]);
+        User::factory()->create([
+            'username' => 'Badee3',
+            'nickname' => 'Badee3',
+            'password' => bcrypt('password'),
+        ]);
+        User::factory()->create([
+            'username' => 'Peter',
+            'nickname' => 'Peter',
+            'password' => bcrypt('password'),
+        ]);
+        User::factory()->create([
+            'username' => 'Ivan',
+            'nickname' => 'Ivan',
+            'password' => bcrypt('password'),
+        ]);
+        User::factory()->create([
+            'username' => 'Ehab',
+            'nickname' => 'Ehab',
+            'password' => bcrypt('password'),
+        ]);
+        User::factory()->create([
+            'username' => 'George',
+            'nickname' => 'George',
+            'password' => bcrypt('password'),
+        ]);
+        User::factory()->create([
+            'username' => 'Andrew',
+            'nickname' => 'Andrew',
+            'password' => bcrypt('password'),
+        ]);
+
+        $gameSettings = \App\Models\GameSetting::first();
+        $gameSettings->spinning_enabled = true;
+        $gameSettings->save();
     }
 }
