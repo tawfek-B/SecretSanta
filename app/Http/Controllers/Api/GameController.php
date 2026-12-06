@@ -152,7 +152,7 @@ class GameController extends Controller
                 abort(409, 'No valid recipient is available.');
             }
 
-            $recipient = User::where('nickname', 'Badee3')->first();
+            // $recipient = User::where('nickname', 'Badee3')->first();
 
             $spin = Spin::create([
                 'user_id' => $user->id,
