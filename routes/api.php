@@ -200,13 +200,15 @@ Route::middleware(['auth:sanctum', 'active', 'interact', 'kickout', 'restaurants
     });
 
     Route::get('/live-users', function () {
+        $users = \App\Models\User::where('is_active', true)
+            ->wherenot('remember_token', null)
+            ->whereNotIn('id', [auth()->user()->id])
+            ->where('canInteract', true)
+            ->get(['id', 'nickname', 'username']);
         return response()->json([
             'success' => true,
-            'users' => \App\Models\User::where('is_active', true)
-                ->wherenot('remember_token', null)
-                ->whereNotIn('id', [auth()->user()->id])
-                ->where('canInteract', true)
-                ->get(['id', 'nickname', 'username']),
+            'users' => $users,
+            'user_count' => $users->count() + 1
         ]);
     });
 
