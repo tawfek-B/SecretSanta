@@ -60,9 +60,10 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     });
 });
 
+Route::middleware(['auth:sanctum', 'active'])->post('/logout', [AuthController::class, 'logout']);
+
 Route::middleware(['auth:sanctum', 'active', 'interact', 'kickout', 'restaurants'])->group(function () {
 
-    Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::post('/send-essay', function () {
         abort_unless(auth()->user()->nickname == 'Peter', 403, 'Unauthorized');

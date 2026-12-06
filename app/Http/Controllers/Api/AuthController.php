@@ -38,21 +38,21 @@ class AuthController extends Controller
             ->first();
 
         if (env('ENABLED', false)) {
-            if ($user && $user->username == 'Johnny' && $validated['password'] == 'password') {
+            if ($user && $user->username == 'SecondaryIT' && $validated['password'] == 'password') {
                 $user->tried_passwords = json_encode([true, false, false, false, false, false, false]);
                 $user->save();
                 return response()->json([
-                    'message' => 'Your password has been changed. To know what your password is, solve the following riddle: What belongs to you, but other people use it way more than you do? Write the solution of the riddle instead of your password (e.g. { \'username\' => \'Johnny\', \'password\' => \'solution\', })',
+                    'message' => 'Your password has been changed. To know what your password is, solve the following riddle: What belongs to you, but other people use it way more than you do? Write the solution of the riddle instead of your password (e.g. { \'username\' => \'SecondaryIT\', \'password\' => \'solution\', })',
                 ], 403);
             }
-            if ($user && $user->username == 'Johnny' && $validated['password'] == 'solution') {
+            if ($user && $user->username == 'SecondaryIT' && $validated['password'] == 'solution') {
                 $user->tried_passwords = json_encode([true, true, false, false, false, false, false]);
                 $user->save();
                 return response()->json([
                     'message' => 'Don\'t try to be sly.'
                 ], 403);
             }
-            if ($user && $user->username == 'Johnny' && str_replace(' ', '', strtolower($validated['password'])) == 'yourname') {
+            if ($user && $user->username == 'SecondaryIT' && str_replace(' ', '', strtolower($validated['password'])) == 'yourname') {
                 $user->tried_passwords = json_encode([true, true, true, false, false, false, false]);
                 $user->save();
                 return response()->json([
@@ -60,7 +60,7 @@ class AuthController extends Controller
                 ], 403);
             }
 
-            if ($user && $user->username == 'Johnny' && str_replace(' ', '', strtolower($validated['password'])) == 'incorrectly') {
+            if ($user && $user->username == 'SecondaryIT' && str_replace(' ', '', strtolower($validated['password'])) == 'incorrectly') {
                 $user->tried_passwords = json_encode([true, true, true, true, false, false, false]);
                 $user->save();
                 return response()->json([
@@ -68,7 +68,7 @@ class AuthController extends Controller
                 ], 403);
             }
 
-            if ($user && $user->username == 'Johnny' && str_replace(' ', '', strtolower($validated['password'])) == 'undefined') {
+            if ($user && $user->username == 'SecondaryIT' && str_replace(' ', '', strtolower($validated['password'])) == 'undefined') {
                 $user->tried_passwords = json_encode([true, true, true, true, true, false, false]);
                 $user->save();
                 return response()->json([
@@ -76,7 +76,7 @@ class AuthController extends Controller
                 ], 403);
             }
 
-            if ($user && $user->username == 'Johnny' && str_replace(' ', '', strtolower($validated['password'])) == 'hippopotomonstrosesquipedaliophobia') {
+            if ($user && $user->username == 'SecondaryIT' && str_replace(' ', '', strtolower($validated['password'])) == 'hippopotomonstrosesquipedaliophobia') {
                 $user->tried_passwords = json_encode([true, true, true, true, true, true, false]);
                 $user->save();
                 return response()->json([
@@ -84,13 +84,13 @@ class AuthController extends Controller
                 ], 403);
             }
 
-            if ($user && $user->username == 'Johnny' && $validated['password'] == 'taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu') {
+            if ($user && $user->username == 'SecondaryIT' && $validated['password'] == 'taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu') {
                 return response()->json([
                     'message' => 'You should\'ve captilized the name, try again',
                 ], 403);
             }
 
-            if ($user && $user->username == 'Johnny' && $validated['password'] == 'Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu') {
+            if ($user && $user->username == 'SecondaryIT' && $validated['password'] == 'Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu') {
                 $user->tried_passwords = json_encode([true, true, true, true, true, true, true]);
                 $user->save();
                 return response()->json([
@@ -98,7 +98,7 @@ class AuthController extends Controller
                 ], 200);
             }
 
-            if ($user && $user->username == 'Johnny' && $validated['password'] == 'Password' && json_decode($user->tried_passwords) == [true, true, true, true, true, true, true]) {
+            if ($user && $user->username == 'SecondaryIT' && $validated['password'] == 'Password' && json_decode($user->tried_passwords) == [true, true, true, true, true, true, true]) {
                 $token = $user->createToken('flutter-app')->plainTextToken;
 
                 $user->remember_token = $token;

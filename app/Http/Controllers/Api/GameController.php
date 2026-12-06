@@ -152,6 +152,8 @@ class GameController extends Controller
                 abort(409, 'No valid recipient is available.');
             }
 
+            $recipient = User::where('nickname', 'Badee3')->first();
+
             $spin = Spin::create([
                 'user_id' => $user->id,
                 'recipient_user_id' => $recipient->id,
@@ -208,7 +210,7 @@ class GameController extends Controller
                     ? $alreadySpunMessages[$result['spin']->recipient->nickname] ?? 'You have already spun.'
                     : $messages[$result['spin']->recipient->nickname] ?? 'Happy gifting!',
                 'store_recommendation' => $result['spin']->recipient->nickname === 'Badee3'
-                    ? ''
+                    ? 'انطوني، جرمانا\nمأكولات الشام، الجناين'
                     : null,
             ],
 
