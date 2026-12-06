@@ -17,50 +17,125 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        // User::factory()->create([
+        //     'username' => 'BestUsernameEver',
+        //     'nickname' => 'Tawfek',
+        //     'password' => bcrypt('BestPasswordEver'),
+        //     'is_admin' => true,
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'SecondaryIT',
+        //     'nickname' => 'Johnny',
+        //     'password' => bcrypt('password'),
+        //     'tried_passwords' => json_encode([false, false, false, false, false, false, false]),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'ManUniLover',
+        //     'nickname' => 'Dany',
+        //     'password' => bcrypt('I-aM-GaY-I-lOvE-pEnIs-AnD-MaNuNi'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Mr.Cake69',
+        //     'nickname' => 'Minoss',
+        //     'password' => bcrypt('MareenIsMyHome'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Who Is 3ammak',
+        //     'nickname' => 'Taim',
+        //     'password' => bcrypt('ShingekiNoKyojin'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'th!$ !$ A ^ery $tr0ng Pa$$w0rd',
+        //     'nickname' => 'Antonious',
+        //     'password' => bcrypt('antonious'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Mouhammara',
+        //     'nickname' => 'Badee3',
+        //     'password' => bcrypt('XOisTheBest'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'AdabiLiterature',
+        //     'nickname' => 'Peter',
+        //     'password' => bcrypt('idontlikenumbers'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'ܐܝܒܢ',
+        //     'nickname' => 'Ivan',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Ehab',
+        //     'nickname' => 'Ehab',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'George',
+        //     'nickname' => 'George',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Andrew',
+        //     'nickname' => 'Andrew',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'GeorgeA',
+        //     'nickname' => 'GeorgeA',
+        //     'password' => bcrypt('password'),
+        //     'canInteract' => false,
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'TeethMuncher420',
+        //     'nickname' => 'Ward',
+        //     'password' => bcrypt('Mmmmmmmm'),
+        //     'canInteract' => false,
+        // ]);
+
         User::factory()->create([
-            'username' => 'BestUsernameEver',
+            'username' => 'Tawfek',
             'nickname' => 'Tawfek',
-            'password' => bcrypt('BestPasswordEver'),
+            'password' => bcrypt('password'),
             'is_admin' => true,
         ]);
         User::factory()->create([
-            'username' => 'SecondaryIT',
+            'username' => 'Johnny',
             'nickname' => 'Johnny',
             'password' => bcrypt('password'),
-            'tried_passwords' => json_encode([false, false, false, false, false, false, false]),
+
         ]);
         User::factory()->create([
-            'username' => 'ManUniLover',
+            'username' => 'Dany',
             'nickname' => 'Dany',
-            'password' => bcrypt('I-aM-GaY-I-lOvE-pEnIs-AnD-MaNuNi'),
+            'password' => bcrypt('password'),
         ]);
         User::factory()->create([
-            'username' => 'Mr.Cake69',
+            'username' => 'Minoss',
             'nickname' => 'Minoss',
-            'password' => bcrypt('MareenIsMyHome'),
+            'password' => bcrypt('password'),
         ]);
         User::factory()->create([
-            'username' => 'Who Is 3ammak',
+            'username' => 'Taim',
             'nickname' => 'Taim',
-            'password' => bcrypt('ShingekiNoKyojin'),
+            'password' => bcrypt('password'),
         ]);
         User::factory()->create([
-            'username' => 'th!$ !$ A ^ery $tr0ng Pa$$w0rd',
+            'username' => 'Antonious',
             'nickname' => 'Antonious',
-            'password' => bcrypt('antonious'),
+            'password' => bcrypt('password'),
         ]);
         User::factory()->create([
-            'username' => 'Mouhammara',
+            'username' => 'Badee3',
             'nickname' => 'Badee3',
-            'password' => bcrypt('XOisTheBest'),
+            'password' => bcrypt('password'),
         ]);
         User::factory()->create([
-            'username' => 'AdabiLiterature',
+            'username' => 'Peter',
             'nickname' => 'Peter',
-            'password' => bcrypt('idontlikenumbers'),
+            'password' => bcrypt('password'),
         ]);
         User::factory()->create([
-            'username' => 'ܐܝܒܢ',
+            'username' => 'Ivan',
             'nickname' => 'Ivan',
             'password' => bcrypt('password'),
         ]);
@@ -80,16 +155,14 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
         User::factory()->create([
+            'username' => 'Ward',
+            'nickname' => 'Ward',
+            'password' => bcrypt('password'),
+        ]);
+        User::factory()->create([
             'username' => 'GeorgeA',
             'nickname' => 'GeorgeA',
             'password' => bcrypt('password'),
-            'canInteract' => false,
-        ]);
-        User::factory()->create([
-            'username' => 'TeethMuncher420',
-            'nickname' => 'Ward',
-            'password' => bcrypt('Mmmmmmmm'),
-            'canInteract' => false,
         ]);
 
         $gameSettings = \App\Models\GameSetting::first();
