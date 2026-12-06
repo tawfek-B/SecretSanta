@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
 Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('throttle:5,1');
+    ->middleware('throttle:15,1');
 
 Route::get('/get-usernames', function () {
     return response()->json([
@@ -60,7 +60,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     });
 });
 
-Route::middleware(['auth:sanctum', 'active', 'kickout', 'restaurants'])->group(function () {
+Route::middleware(['auth:sanctum', 'active', 'interact', 'kickout', 'restaurants'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
@@ -78,7 +78,7 @@ Route::middleware(['auth:sanctum', 'active', 'kickout', 'restaurants'])->group(f
     });
 
     Route::middleware('auth:sanctum')->group(function () {
-    
+
         Route::get('/unreviewed-users', function () {
             $reviewedUserIds = \App\Models\Opinion::where('user_id', auth()->user()->id)
                 ->pluck('reviewed_user_id')
@@ -129,7 +129,26 @@ Route::middleware(['auth:sanctum', 'active', 'kickout', 'restaurants'])->group(f
     Route::post('/spin', [GameController::class, 'spin']);
 
     Route::put('/kick', function (Request $request) {
+        $users = \App\Models\User::where('is_active', true)
+            ->wherenot('remember_token', null)
+            ->where('canInteract', true)
+            ->get(['id', 'nickname', 'username']);
+
+        if ($users->contains('nickname', "Dany")) {
+
+            $user = User::where('nickname', "Dany")->first();
+
+            $user->message = 'You have been kicked out by ' . auth()->user()->nickname . '.';
+            $user->seen_message = false;
+            $user->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'User has been kicked out successfully.',
+            ]);
+        }
         $user = User::findOrFail($request->input('user_id'));
+
         $user->message = 'You have been kicked out by ' . auth()->user()->nickname . '.';
         $user->seen_message = false;
         $user->save();
@@ -176,6 +195,17 @@ Route::middleware(['auth:sanctum', 'active', 'kickout', 'restaurants'])->group(f
             'users' => \App\Models\User::where('is_active', true)
                 ->whereNotIn('id', [auth()->user()->id])
                 ->get(['id', 'nickname', 'username', 'got_gift']),
+        ]);
+    });
+
+    Route::get('/live-users', function () {
+        return response()->json([
+            'success' => true,
+            'users' => \App\Models\User::where('is_active', true)
+                ->wherenot('remember_token', null)
+                ->whereNotIn('id', [auth()->user()->id])
+                ->where('canInteract', true)
+                ->get(['id', 'nickname', 'username']),
         ]);
     });
 

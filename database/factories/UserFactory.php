@@ -28,7 +28,6 @@ class UserFactory extends Factory
             'username' => fake()->name(),
             'nickname' => fake()->name(),
             'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
         ];
     }
 

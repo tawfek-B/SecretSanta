@@ -18,48 +18,49 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'username' => 'Tawfek',
+            'username' => 'BestUsernameEver',
             'nickname' => 'Tawfek',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('BestPasswordEver'),
             'is_admin' => true,
         ]);
         User::factory()->create([
-            'username' => 'Johnny',
+            'username' => 'SecondaryIT',
             'nickname' => 'Johnny',
             'password' => bcrypt('password'),
+            'tried_passwords' => json_encode([false, false, false, false, false, false, false]),
         ]);
         User::factory()->create([
-            'username' => 'Dany',
+            'username' => 'ManUniLover',
             'nickname' => 'Dany',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('I-aM-GaY-I-lOvE-pEnIs-AnD-MaNuNi'),
         ]);
         User::factory()->create([
-            'username' => 'Minoss',
+            'username' => 'Mr.Cake69',
             'nickname' => 'Minoss',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('MareenIsMyHome'),
         ]);
         User::factory()->create([
-            'username' => 'Taim',
+            'username' => 'Who Is 3ammak',
             'nickname' => 'Taim',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('ShingekiNoKyojin'),
         ]);
         User::factory()->create([
-            'username' => 'Antonious',
+            'username' => 'th!$ !$ A ^ery $tr0ng Pa$$w0rd',
             'nickname' => 'Antonious',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('antonious'),
         ]);
         User::factory()->create([
-            'username' => 'Badee3',
+            'username' => 'Mouhammara',
             'nickname' => 'Badee3',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('XOisTheBest'),
         ]);
         User::factory()->create([
-            'username' => 'Peter',
+            'username' => 'AdabiLiterature',
             'nickname' => 'Peter',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('idontlikenumbers'),
         ]);
         User::factory()->create([
-            'username' => 'Ivan',
+            'username' => 'ܐܝܒܢ',
             'nickname' => 'Ivan',
             'password' => bcrypt('password'),
         ]);
@@ -77,6 +78,18 @@ class DatabaseSeeder extends Seeder
             'username' => 'Andrew',
             'nickname' => 'Andrew',
             'password' => bcrypt('password'),
+        ]);
+        User::factory()->create([
+            'username' => 'GeorgeA',
+            'nickname' => 'GeorgeA',
+            'password' => bcrypt('password'),
+            'canInteract' => false,
+        ]);
+        User::factory()->create([
+            'username' => 'TeethMuncher420',
+            'nickname' => 'Ward',
+            'password' => bcrypt('Mmmmmmmm'),
+            'canInteract' => false,
         ]);
 
         $gameSettings = \App\Models\GameSetting::first();

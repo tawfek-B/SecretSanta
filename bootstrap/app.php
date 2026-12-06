@@ -26,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'active' => EnsureUserIsActive::class,
             'kickout' => \App\Http\Middleware\KickoutMiddleware::class,
             'restaurants' => \App\Http\Middleware\RestaurantMiddleware::class,
+            'interact' => \App\Http\Middleware\InteractMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

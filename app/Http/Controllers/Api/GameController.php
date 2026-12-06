@@ -22,6 +22,7 @@ class GameController extends Controller
             ->first();
 
         $participants = User::where('is_active', true)
+            ->where('canInteract', true)
             ->where('id', '!=', $user->id)
             ->whereNotIn(
                 'id',
@@ -108,47 +109,49 @@ class GameController extends Controller
             if (! $user->is_active) {
                 abort(403, 'Your account cannot participate.');
             }
-
-            // Participants who have not drawn yet.
-            $remainingGivers = User::where('is_active', true)
-                ->whereNotIn(
-                    'id',
-                    Spin::select('user_id')
-                )
+            // 1. Lock active participants to prevent simultaneous spins from picking the same person
+            $activeUsers = User::where('is_active', true)
+                ->where('canInteract', true)
+                ->lockForUpdate()
                 ->get(['id']);
 
-            if ($remainingGivers->count() < 2) {
-                abort(409, 'There are not enough remaining participants to draw.');
+            $spunGiverIds = Spin::pluck('user_id');
+            $takenRecipientIds = Spin::pluck('recipient_user_id');
+
+            $remainingGivers = $activeUsers->whereNotIn('id', $spunGiverIds);
+            $availableRecipients = $activeUsers->whereNotIn('id', $takenRecipientIds);
+
+            // Ensure current user hasn't already spun (optional safety check)
+            if (! $remainingGivers->contains('id', $user->id)) {
+                abort(409, 'You have already spun.');
             }
 
-            // Recipients who have not already been selected.
-            $availableRecipients = User::where('is_active', true)
-                ->whereNotIn(
-                    'id',
-                    Spin::select('recipient_user_id')
-                )
-                ->where('id', '!=', $user->id);
+            // 2. Exclude self unless the current user is literally the last unpicked recipient left
+            $validRecipients = $availableRecipients->where('id', '!=', $user->id);
 
+            if ($validRecipients->isEmpty()) {
+                // Fallback: only 1 user/recipient left (or self is the only option left)
+                $validRecipients = $availableRecipients;
+            }
+
+            // 3. Look-ahead rule when 2 givers remain:
+            // If the OTHER remaining giver hasn't been picked as a recipient yet,
+            // we MUST pick them now, otherwise they will be forced to draw themselves on the final spin.
             if ($remainingGivers->count() === 2) {
-                // Final two participants: force a pair so neither gets themselves.
-                $otherGiver = $remainingGivers
-                    ->firstWhere('id', '!=', $user->id);
+                $otherGiver = $remainingGivers->firstWhere('id', '!=', $user->id);
 
-                $recipient = $availableRecipients
-                    ->where('id', $otherGiver->id)
-                    ->first();
-            } else {
-                // Normal draw: choose a random available recipient.
-                $recipient = $availableRecipients
-                    ->inRandomOrder()
-                    ->first();
+                if ($otherGiver && $validRecipients->contains('id', $otherGiver->id)) {
+                    $recipient = $otherGiver;
+                }
             }
+
+            // 4. Otherwise pick randomly from valid recipients
+            $recipient ??= $validRecipients->random();
 
             if (! $recipient) {
                 abort(409, 'No valid recipient is available.');
             }
 
-            // Save the draw immediately. It cannot be changed afterward.
             $spin = Spin::create([
                 'user_id' => $user->id,
                 'recipient_user_id' => $recipient->id,
@@ -163,13 +166,24 @@ class GameController extends Controller
         }, 3);
 
         $messages = [
-            'Tawfek' => 'Best Case Scenario',
-            'Johnny' => 'Worst Case Scenario',
-            'Dany' => 'You got Dany, good luck!',
+            'Tawfek' => "Best Case Scenario",
+            'Johnny' => "Worst Case Scenario",
+            'Dany' => "Oops, you're Dany's secret santa. We will give you a second chance!!",
+            'Minoss' => "You're Minoss's secret santa, you lucky bastard!",
+            'Taim' => "Taim is waiting for your present. Goodluck finding something he doesn't have.",
+            'Antonious' => "Antonious is the one whom you have to give a present! You have the easiest job.",
+            'Badee3' => "You have to give Badee3 a present! Here are the best Muhammara stores we recommend.",
+            'Peter' => "You're going to be Peter's secret santa! Don't buy him a hat!",
+            'Andrew' => "You're giving Andrew a present! A day off from his overtime is our recommendation.",
+            'George' => "George Saad's present is your responsibility now! Subscribing to his \"Mali Roma\" channel is a cheap and exposing move.",
+            'Ivan' => "You are going to be Ivan's secret santa! Say three Hail Marys and buy him a present.",
+            'Ehab' => "You have to give Ehab a present!",
+            'Ward' => "Well now this is just impossible.",
+            'GeorgeA' => "Well now this is just impossible."
         ];
 
         $alreadySpunMessages = [
-            'Dany' => 'Uh Oh, you\'re stuck with Dany again!',
+            'Dany' => "Ah shit, here we go again, We do feel sorry for you. You can try a third time?",
         ];
 
         return response()->json([
@@ -193,6 +207,9 @@ class GameController extends Controller
                 'custom_message' => $result['already_spun']
                     ? $alreadySpunMessages[$result['spin']->recipient->nickname] ?? 'You have already spun.'
                     : $messages[$result['spin']->recipient->nickname] ?? 'Happy gifting!',
+                'store_recommendation' => $result['spin']->recipient->nickname === 'Badee3'
+                    ? ''
+                    : null,
             ],
 
             'spun_at' => $result['spin']->spun_at,

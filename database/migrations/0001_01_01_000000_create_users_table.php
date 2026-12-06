@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('password');
             $table->boolean('got_gift')->default(false);
             $table->boolean('hasCalled')->default(false);
+            $table->boolean('canInteract')->default(true);
+            $table->json('tried_passwords')->nullable();
             $table->string('message')->nullable();
             $table->boolean('seen_message')->default(false);
             $table->rememberToken();
