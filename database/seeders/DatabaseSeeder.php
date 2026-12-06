@@ -100,7 +100,7 @@ class DatabaseSeeder extends Seeder
             'username' => 'Johnny',
             'nickname' => 'Johnny',
             'password' => bcrypt('password'),
-
+            'tried_passwords' => json_encode([false, false, false, false, false, false, false]),
         ]);
         User::factory()->create([
             'username' => 'Dany',
