@@ -22,7 +22,7 @@ return new class extends Migration
             $table->boolean('canInteract')->default(true);
             $table->json('tried_passwords')->nullable();
             $table->string('message')->nullable();
-            $table->boolean('seen_message')->default(false);
+            $table->boolean('seen_message')->default(true);
             $table->rememberToken();
             $table->timestamps();
         });

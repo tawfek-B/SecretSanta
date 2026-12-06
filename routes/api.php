@@ -204,7 +204,6 @@ Route::middleware(['auth:sanctum', 'active', 'interact', 'kickout', 'restaurants
             ->wherenot('remember_token', null)
             ->whereNotIn('id', [auth()->user()->id])
             ->where('canInteract', true)
-            ->where('message', '!=', null)
             ->where('seen_message', true)
             ->get(['id', 'nickname', 'username']);
 
