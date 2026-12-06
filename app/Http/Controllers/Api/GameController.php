@@ -174,14 +174,14 @@ class GameController extends Controller
             'Minoss' => "You're Minoss's secret santa, you lucky bastard!",
             'Taim' => "Taim is waiting for your present. Goodluck finding something he doesn't have.",
             'Antonious' => "Antonious is the one whom you have to give a present! You have the easiest job.",
-            'Badee3' => "You have to give Badee3 a present! Here are the best Muhammara stores we recommend.",
+            'Badee3' => "You have to give Badee3 a present! Here are the best Muhammara stores we recommend: \nمأكولات الشام، أول جرمانا\nمأكولات تاج، ساحة السيوف\nبوز الجدي، الشارع العام\nالشعلة، مقابل أهل الكرم\nأهل الكرم، مقابل الشعلة",
             'Peter' => "You're going to be Peter's secret santa! Don't buy him a hat!",
             'Andrew' => "You're giving Andrew a present! A day off from his overtime is our recommendation.",
             'George' => "George Saad's present is your responsibility now! Subscribing to his \"Mali Roma\" channel is a cheap and exposing move.",
             'Ivan' => "You are going to be Ivan's secret santa! Say three Hail Marys and buy him a present.",
-            'Ehab' => "You have to give Ehab a present!",
-            'Ward' => "Well now this is just impossible.",
-            'GeorgeA' => "Well now this is just impossible."
+            'Ehab' => "",
+            'Ward' => "Careful not to smile when you give him a present",
+            'GeorgeA' => ""
         ];
 
         $alreadySpunMessages = [
@@ -209,9 +209,6 @@ class GameController extends Controller
                 'custom_message' => $result['already_spun']
                     ? $alreadySpunMessages[$result['spin']->recipient->nickname] ?? 'You have already spun.'
                     : $messages[$result['spin']->recipient->nickname] ?? 'Happy gifting!',
-                'store_recommendation' => $result['spin']->recipient->nickname === 'Badee3'
-                    ? 'انطوني، جرمانا\nمأكولات الشام، الجناين'
-                    : null,
             ],
 
             'spun_at' => $result['spin']->spun_at,

@@ -62,34 +62,32 @@ class DatabaseSeeder extends Seeder
         // User::factory()->create([
         //     'username' => 'ܐܝܒܢ',
         //     'nickname' => 'Ivan',
-        //     'password' => bcrypt('password'),
+        //     'password' => bcrypt('ܙܥܘܪܲܝ ܗܲܝܡܵܢܘܼܬܵܐ'),
         // ]);
         // User::factory()->create([
-        //     'username' => 'Ehab',
+        //     'username' => 'They/Them',
         //     'nickname' => 'Ehab',
-        //     'password' => bcrypt('password'),
+        //     'password' => bcrypt('HowMuchWoodWouldAWoodChuckChuckIfAWoodChuckCouldChuckWood'),
         // ]);
         // User::factory()->create([
-        //     'username' => 'George',
+        //     'username' => 'Roma',
         //     'nickname' => 'George',
-        //     'password' => bcrypt('password'),
+        //     'password' => bcrypt('https://youtube.com/@mali-roma?si=Bxu248M217EW31un'),
         // ]);
         // User::factory()->create([
-        //     'username' => 'Andrew',
+        //     'username' => 'ArakAddict',
         //     'nickname' => 'Andrew',
-        //     'password' => bcrypt('password'),
+        //     'password' => bcrypt('kaskonyashabab'),
         // ]);
         // User::factory()->create([
-        //     'username' => 'GeorgeA',
+        //     'username' => 'John Money',
         //     'nickname' => 'GeorgeA',
-        //     'password' => bcrypt('password'),
-        //     'canInteract' => false,
+        //     'password' => bcrypt('Delandistrogene moxeparvovec-rokl'),
         // ]);
         // User::factory()->create([
         //     'username' => 'TeethMuncher420',
         //     'nickname' => 'Ward',
         //     'password' => bcrypt('Mmmmmmmm'),
-        //     'canInteract' => false,
         // ]);
 
         User::factory()->create([

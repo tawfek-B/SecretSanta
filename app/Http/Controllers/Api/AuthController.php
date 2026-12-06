@@ -30,8 +30,8 @@ class AuthController extends Controller
             'George' => "The original Eminem is here! Welcome buddy!",
             'Ivan' => "Hallelujah! The music database and the scout's best supervisor.",
             'Ehab' => "Welcome! The white wine and the karaoke's late nights master!",
-            'Ward' => "Welcome Ward, you fucking traitor!",
-            'GeorgeA' => "No doctors allowed here. Fuck off!"
+            'Ward' => "Welcome, Semi-Part-Pseudo-Doctor",
+            'GeorgeA' => "The Prodigal Son returns"
         ];
 
         $user = User::where('username', $validated['username'])
