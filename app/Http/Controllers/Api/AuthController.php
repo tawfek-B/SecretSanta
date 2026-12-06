@@ -38,7 +38,7 @@ class AuthController extends Controller
             ->first();
 
         if (env('ENABLED', false)) {
-            if ($user && $user->username == 'SecondaryIT' && $validated['password'] == 'password') {
+            if ($user && $user->username == 'Johnny' && $validated['password'] == 'password') {
                 $user->tried_passwords = json_encode([true, false, false, false, false, false, false]);
                 $user->save();
                 return response()->json([
