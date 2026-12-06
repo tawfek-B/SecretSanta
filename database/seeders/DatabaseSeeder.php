@@ -17,151 +17,151 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        // User::factory()->create([
-        //     'username' => 'BestUsernameEver',
-        //     'nickname' => 'Tawfek',
-        //     'password' => bcrypt('BestPasswordEver'),
-        //     'is_admin' => true,
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'SecondaryIT',
-        //     'nickname' => 'Johnny',
-        //     'password' => bcrypt('password'),
-        //     'tried_passwords' => json_encode([false, false, false, false, false, false, false]),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'ManUniLover',
-        //     'nickname' => 'Dany',
-        //     'password' => bcrypt('I-aM-GaY-I-lOvE-pEnIs-AnD-MaNuNi'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'Mr.Cake69',
-        //     'nickname' => 'Minoss',
-        //     'password' => bcrypt('MareenIsMyHome'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'Who Is 3ammak',
-        //     'nickname' => 'Taim',
-        //     'password' => bcrypt('ShingekiNoKyojin'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'th!$ !$ A ^ery $tr0ng Pa$$w0rd',
-        //     'nickname' => 'Antonious',
-        //     'password' => bcrypt('antonious'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'Mouhammara',
-        //     'nickname' => 'Badee3',
-        //     'password' => bcrypt('XOisTheBest'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'AdabiLiterature',
-        //     'nickname' => 'Peter',
-        //     'password' => bcrypt('idontlikenumbers'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'ܐܝܒܢ',
-        //     'nickname' => 'Ivan',
-        //     'password' => bcrypt('ܙܥܘܪܲܝ ܗܲܝܡܵܢܘܼܬܵܐ'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'They/Them',
-        //     'nickname' => 'Ehab',
-        //     'password' => bcrypt('HowMuchWoodWouldAWoodChuckChuckIfAWoodChuckCouldChuckWood'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'Roma',
-        //     'nickname' => 'George',
-        //     'password' => bcrypt('https://youtube.com/@mali-roma?si=Bxu248M217EW31un'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'ArakAddict',
-        //     'nickname' => 'Andrew',
-        //     'password' => bcrypt('kaskonyashabab'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'John Money',
-        //     'nickname' => 'GeorgeA',
-        //     'password' => bcrypt('Delandistrogene moxeparvovec-rokl'),
-        // ]);
-        // User::factory()->create([
-        //     'username' => 'TeethMuncher420',
-        //     'nickname' => 'Ward',
-        //     'password' => bcrypt('Mmmmmmmm'),
-        // ]);
-
         User::factory()->create([
-            'username' => 'Tawfek',
+            'username' => 'BestUsernameEver',
             'nickname' => 'Tawfek',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('BestPasswordEverLOL'),
             'is_admin' => true,
         ]);
         User::factory()->create([
-            'username' => 'Johnny',
+            'username' => 'SecondaryIT',
             'nickname' => 'Johnny',
             'password' => bcrypt('password'),
             'tried_passwords' => json_encode([false, false, false, false, false, false, false]),
         ]);
         User::factory()->create([
-            'username' => 'Dany',
+            'username' => 'ManUniLover',
             'nickname' => 'Dany',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('I-aM-GaY-I-lOvE-pEnIs-AnD-MaNuNi'),
         ]);
         User::factory()->create([
-            'username' => 'Minoss',
+            'username' => 'Mr.Cake69',
             'nickname' => 'Minoss',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('MareenIsMyHome'),
         ]);
         User::factory()->create([
-            'username' => 'Taim',
+            'username' => 'Who Is 3ammak',
             'nickname' => 'Taim',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('ShingekiNoKyojin'),
         ]);
         User::factory()->create([
-            'username' => 'Antonious',
+            'username' => 'th!$ !$ A ^ery $tr0ng Pa$$w0rd',
             'nickname' => 'Antonious',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('antonious'),
         ]);
         User::factory()->create([
-            'username' => 'Badee3',
+            'username' => 'Mouhammara',
             'nickname' => 'Badee3',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('XOisTheBest'),
         ]);
         User::factory()->create([
-            'username' => 'Peter',
+            'username' => 'AdabiLiterature',
             'nickname' => 'Peter',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('idontlikenumbers'),
         ]);
         User::factory()->create([
-            'username' => 'Ivan',
+            'username' => 'ܐܝܒܢ',
             'nickname' => 'Ivan',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('ܙܥܘܪܲܝ ܗܲܝܡܵܢܘܼܬܵܐ'),
         ]);
         User::factory()->create([
-            'username' => 'Ehab',
+            'username' => 'They/Them',
             'nickname' => 'Ehab',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('HowMuchWoodWouldAWoodChuckChuckIfAWoodChuckCouldChuckWood'),
         ]);
         User::factory()->create([
-            'username' => 'George',
+            'username' => 'Roma',
             'nickname' => 'George',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('https://youtube.com/@mali-roma?si=Bxu248M217EW31un'),
         ]);
         User::factory()->create([
-            'username' => 'Andrew',
+            'username' => 'ArakAddict',
             'nickname' => 'Andrew',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('kaskonyashabab'),
         ]);
         User::factory()->create([
-            'username' => 'Ward',
-            'nickname' => 'Ward',
-            'password' => bcrypt('password'),
-        ]);
-        User::factory()->create([
-            'username' => 'GeorgeA',
+            'username' => 'John Money',
             'nickname' => 'GeorgeA',
-            'password' => bcrypt('password'),
+            'password' => bcrypt('Delandistrogene moxeparvovec-rokl'),
         ]);
+        User::factory()->create([
+            'username' => 'TeethMuncher420',
+            'nickname' => 'Ward',
+            'password' => bcrypt('Mmmmmmmm'),
+        ]);
+
+        // User::factory()->create([
+        //     'username' => 'Tawfek',
+        //     'nickname' => 'Tawfek',
+        //     'password' => bcrypt('password'),
+        //     'is_admin' => true,
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Johnny',
+        //     'nickname' => 'Johnny',
+        //     'password' => bcrypt('password'),
+        //     'tried_passwords' => json_encode([false, false, false, false, false, false, false]),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Dany',
+        //     'nickname' => 'Dany',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Minoss',
+        //     'nickname' => 'Minoss',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Taim',
+        //     'nickname' => 'Taim',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Antonious',
+        //     'nickname' => 'Antonious',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Badee3',
+        //     'nickname' => 'Badee3',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Peter',
+        //     'nickname' => 'Peter',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Ivan',
+        //     'nickname' => 'Ivan',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Ehab',
+        //     'nickname' => 'Ehab',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'George',
+        //     'nickname' => 'George',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Andrew',
+        //     'nickname' => 'Andrew',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'Ward',
+        //     'nickname' => 'Ward',
+        //     'password' => bcrypt('password'),
+        // ]);
+        // User::factory()->create([
+        //     'username' => 'GeorgeA',
+        //     'nickname' => 'GeorgeA',
+        //     'password' => bcrypt('password'),
+        // ]);
 
         $gameSettings = \App\Models\GameSetting::first();
         $gameSettings->spinning_enabled = true;

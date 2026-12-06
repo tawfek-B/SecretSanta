@@ -15,7 +15,7 @@ class RestaurantMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->user()->username == 'Andrew' && !auth()->user()->hasCalled) {
+        if ((auth()->user()->username == 'Andrew' || auth()->user()->username == 'ArakAddict') && !auth()->user()->hasCalled) {
             return response()->json([
                 'message' => 'يتوجب منك طلب وجبات لكامل الشلة قبل الاستمرار، عبر وكيلنا الحصري.',
                 'restaurants' => [
